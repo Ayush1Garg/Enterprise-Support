@@ -10,17 +10,23 @@ flatpickr("#invoice_date", {
 
 const vendorNameSelect = document.getElementById('vendorName');
 const includeWorkCompletion = document.getElementById('include_work_completion');
+const documentStyleRadios = document.querySelectorAll('input[name="document_style"]');
+const plainDocumentRadio = document.getElementById('document_style_plain');
 
-function syncWorkCompletionCheckbox() {
+function syncMamtaOnlyOptions() {
     const isMamta = vendorNameSelect.value === "Mamta Enterprises";
     includeWorkCompletion.disabled = !isMamta;
+    documentStyleRadios.forEach((radio) => {
+        radio.disabled = !isMamta;
+    });
     if (!isMamta) {
         includeWorkCompletion.checked = false;
+        plainDocumentRadio.checked = true;
     }
 }
 
-vendorNameSelect.addEventListener('change', syncWorkCompletionCheckbox);
-syncWorkCompletionCheckbox();
+vendorNameSelect.addEventListener('change', syncMamtaOnlyOptions);
+syncMamtaOnlyOptions();
 
 docxForm.addEventListener('submit', function (event) {
     event.preventDefault();

@@ -117,6 +117,17 @@
                     <label for="serial_numbers">Serial Numbers</label>
                     <input type="text" name="serial_numbers" class="form-control">
                 </div>
+                <div class="mb-3 form-group" id="document_style_group">
+                    <label>Document style</label>
+                    <div class="form-check">
+                        <input type="radio" class="form-check-input" name="document_style" id="document_style_letter_pad" value="letter_pad">
+                        <label class="form-check-label" for="document_style_letter_pad">Letter pad</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" class="form-check-input" name="document_style" id="document_style_plain" value="plain" checked>
+                        <label class="form-check-label" for="document_style_plain">Normal document</label>
+                    </div>
+                </div>
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" id="include_work_completion" name="include_work_completion" value="true">
                     <label class="form-check-label" for="include_work_completion">Include work completion certificate</label>

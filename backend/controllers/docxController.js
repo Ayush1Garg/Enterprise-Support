@@ -17,11 +17,16 @@ const generateFile = async (req, res) => {
     const {
         vendorName, inverter_capacity, inverter_brand, panel_capacity, panel_brand,
         invoice_date, invoice_number, consumer_name, consumer_address,
-        net_solar_capacity, no_of_panels, serial_numbers, include_work_completion
+        net_solar_capacity, no_of_panels, serial_numbers, include_work_completion, document_style
     } = req.body;
-    let template = vendorName == "Mamta Enterprises" ? "MamtaEnterprises_Docs" : "NDTechnoSolutions_Docs";
-    if (vendorName == "Mamta Enterprises" && include_work_completion) {
-        template = "MamtaEnterprises_AllDocs";
+    let template = "NDTechnoSolutions_Docs";
+    if (vendorName == "Mamta Enterprises") {
+        const usePlain = document_style == "plain";
+        if (include_work_completion) {
+            template = usePlain ? "MamtaEnterprises_AllPlainDocs" : "MamtaEnterprises_AllDocs";
+        } else {
+            template = usePlain ? "MamtaEnterprises_PlainDocs" : "MamtaEnterprises_Docs";
+        }
     }
     const wordTemplate = template + ".docx";
 
